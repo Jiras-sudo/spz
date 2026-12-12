@@ -1,14 +1,14 @@
 // Service worker: celou aplikaci (včetně OCR) uloží do telefonu, aby běžela offline.
 // Při změně souborů aplikace zvyš VERSION.
-const VERSION = 'spz-v4';
+const VERSION = 'spz-v5';
 const FILES = [
   './', 'index.html', 'app.js', 'xlsx.js', 'style.css', 'manifest.webmanifest',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/tesseract.min.js', 'vendor/worker.min.js',
-  'vendor/core/tesseract-core-relaxedsimd-lstm.wasm.js',
-  'vendor/core/tesseract-core-simd-lstm.wasm.js',
-  'vendor/core/tesseract-core-lstm.wasm.js',
-  'vendor/lang/eng.traineddata.gz',
+  'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'tesseract.min.js', 'worker.min.js',
+  'tesseract-core-relaxedsimd-lstm.wasm.js',
+  'tesseract-core-simd-lstm.wasm.js',
+  'tesseract-core-lstm.wasm.js',
+  'eng.traineddata.gz',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -333,7 +333,7 @@ if (typeof document !== 'undefined') (function () {
     if (worker) return worker;
     $('ocrStatus').textContent = 'Načítám rozpoznávání textu…';
     worker = await Tesseract.createWorker('eng', 1, {
-      workerPath: 'vendor/worker.min.js', corePath: 'vendor/core', langPath: 'vendor/lang',
+      workerPath: 'worker.min.js', corePath: '.', langPath: '.',
       gzip: true, workerBlobURL: false,
     });
     await worker.setParameters({
