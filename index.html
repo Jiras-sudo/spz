@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parkoviště – SPZ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SPZ">
+<meta name="theme-color" content="#111418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Čí je auto?</h1>
+  <div id="dataInfo" class="muted">Načítám data…</div>
+</header>
+
+<main>
+  <section class="search">
+    <input id="q" type="text" inputmode="text" autocomplete="off" autocorrect="off"
+           autocapitalize="characters" spellcheck="false" placeholder="Zadej SPZ, např. 1J2 3456">
+    <button id="camBtn" class="primary" aria-label="Skenovat kamerou">📷</button>
+  </section>
+
+  <section id="camera" hidden>
+    <div class="viewport">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="guide"><span>Značku do rámečku</span></div>
+    </div>
+    <div class="camRow">
+      <span id="ocrStatus" class="muted">Spouštím kameru…</span>
+      <button id="camClose">Zavřít</button>
+    </div>
+  </section>
+
+  <section id="results"></section>
+</main>
+
+<footer>
+  <button id="refreshBtn">↻ Aktualizovat z firemní sítě</button>
+  <label class="btn">📄 Načíst ze souboru (Excel / CSV)<input id="fileIn" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden></label>
+  <div id="msg" class="muted"></div>
+</footer>
+
+<canvas id="work" hidden></canvas>
+<script src="vendor/tesseract.min.js"></script>
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
